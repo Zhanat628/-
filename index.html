@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студенттер порталы — Professional v3</title>
+    <style>
+        :root {
+            --bg-color: linear-gradient(135deg, #141e30, #243b55);
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-color: white;
+            --accent-color: #00ffcc;
+            --input-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        .light-mode {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #1a1a1a;
+            --accent-color: #00a884;
+            --input-bg: #e4e6eb;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-color);
+            background-attachment: fixed;
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 15px;
+            background: rgba(0,0,0,0.4);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        nav a {
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        nav a:hover { background: var(--accent-color); color: black; }
+
+        .container { max-width: 1200px; margin: auto; padding: 20px; }
+        .page { display: none; animation: slideUp 0.4s ease-out; }
+        .active { display: block; }
+
+        @keyframes slideUp { from {opacity: 0; transform: translateY(20px);} to {opacity: 1; transform: translateY(0);} }
+
+        /* Forms */
+        .form-card {
+            max-width: 500px;
+            margin: 20px auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .form-card h2 { margin-top: 0; text-align: center; color: var(--accent-color); }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            background: var(--input-bg);
+            color: var(--text-color);
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        input::placeholder { color: rgba(255,255,255,0.5); }
+        .light-mode input::placeholder { color: rgba(0,0,0,0.4); }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent-color);
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover { transform: scale(1.02); filter: brightness(1.1); }
+
+        /* Grid & Project Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(0,0,0,0.4); }
+
+        .card img { width: 100%; height: 190px; object-fit: cover; }
+
+        .card-body { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; }
+
+        .price-tag {
+            background: var(--accent-color);
+            color: black;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Modal */
+        #modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: #1e272e;
+            max-width: 650px;
+            margin: auto;
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            position: relative;
+        }
+
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 30px; cursor: pointer; }
+
+        .theme-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎓 Студенттер порталы</h1>
+    <div id="user-info" style="margin-top: 10px; font-weight: bold; color: var(--accent-color);"></div>
+    <nav>
+        <a onclick="showPage('home')">Басты бет</a>
+        <a onclick="showPage('projects')">Жобалар</a>
+        <a onclick="showPage('add-work')">Жұмыс қосу</a>
+        <a onclick="showPage('register')">Тіркелу</a>
+    </nav>
+</header>
+
+<div class="container">
+    
+    <div id="home" class="page active" style="text-align: center;">
+        <h1 style="font-size: 40px;">Жобаңызды бүкіл елге көрсетіңіз</h1>
+        <p style="opacity: 0.8; font-size: 18px;">Студенттік жұмыстарды сатып алыңыз немесе өз туындыңызды жүктеңіз.</p>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200" style="width: 100%; max-height: 400px; border-radius: 25px; object-fit: cover; margin-top: 20px;">
+    </div>
+
+    <div id="projects" class="page">
+        <input type="text" id="search" class="search-box" placeholder="Жоба немесе автор бойынша іздеу..." onkeyup="filterProjects()" style="background: var(--input-bg); color: var(--text-color); width: 100%; padding: 15px; border-radius: 30px; border: none; margin-bottom: 25px;">
+        <div id="projectsGrid" class="grid"></div>
+    </div>
+
+    <div id="register" class="page">
+        <div class="form-card">
+            <h2>Пайдаланушы ретінде тіркелу</h2>
+            <p style="text-align: center; font-size: 14px; opacity: 0.7;">Бұл мәліметтер жұмыс қосқанда автор ретінде көрсетіледі.</p>
+            <input type="text" id="u-name" placeholder="Аты-жөніңіз">
+            <input type="text" id="u-uni" placeholder="Университет немесе Колледж">
+            <input type="text" id="u-phone" placeholder="WhatsApp нөмір (мыс: 77071234567)">
+            <button class="btn-submit" onclick="saveUser()">Деректерді сақтау</button>
+        </div>
+    </div>
+
+    <div id="add-work" class="page">
+        <div class="form-card">
+            <h2>Жаңа жұмыс қосу</h2>
+            <input type="text" id="p-title" placeholder="Жобаның атауы">
+            <input type="text" id="p-subject" placeholder="Қай пән бойынша?">
+            <input type="number" id="p-price" placeholder="Бағасы (тегін болса 0)">
+            <textarea id="p-desc" placeholder="Жоба туралы толық мәлімет..." rows="4"></textarea>
+            <input type="text" id="p-img-url" placeholder="Сурет сілтемесі (міндетті емес)">
+            <p style="font-size: 12px; opacity: 0.6;">* Егер сурет қоймасаңыз, стандартты сурет қойылады.</p>
+            <button class="btn-submit" onclick="addNewProject()">Жобаны жариялау</button>
+        </div>
+    </div>
+
+</div>
+
+<div id="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<button class="theme-btn" onclick="toggleTheme()">🌓</button>
+
+<script>
+    // 10 ТОЛЫҚ ЖОБА (БАРЛЫҒЫ СУРЕТПЕН)
+    const initialData = [
+        { id: 1, author: "Аружан Сейіт", uni: "IITU", subject: "Веб-дизайн", title: "Landing Page Кафе", price: 5000, phone: "77012345678", desc: "HTML/CSS арқылы жасалған заманауи кафе лендингі.", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c" },
+        { id: 2, author: "Ермек Талғат", uni: "ҚазҰУ", subject: "IT", title: "CSS Анимациялар", price: 0, phone: "77071112233", desc: "Таза CSS-пен жасалған 50 түрлі анимация жинағы.", img: "https://images.unsplash.com/photo-1550439062-609e1531270e" },
+        { id: 3, author: "Мадина Есбол", uni: "ENU", subject: "Дизайн", title: "Portfolio Template", price: 3000, phone: "77029998877", desc: "Студенттерге арналған минималистік портфолио сайты.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f" },
+        { id: 4, author: "Нұрсұлтан Бек", uni: "Satbayev Univ", subject: "JS", title: "Smart Calculator", price: 0, phone: "77771234567", desc: "JavaScript-те жазылған ғылыми калькулятор.", img: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1000&auto=format&fit=crop" },
+        { id: 5, author: "Әлия Мұрат", uni: "SDU", subject: "UI/UX", title: "Food App UI Kit", price: 4000, phone: "77053332211", desc: "Figma-да салынған тағам жеткізу қосымшасының дизайны.", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" },
+        { id: 6, author: "Данияр Серік", uni: "АУЭС", subject: "Программалау", title: "Admin Dashboard", price: 6000, phone: "77008887766", desc: "React-та жасалған басқару панелінің интерфейсі.", img: "https://images.unsplash.com/photo-1543286386-713bdd548da4?q=80&w=1000&auto=format&fit=crop" },
+        { id: 7, author: "Мөлдір Қанат", uni: "ҚазГЮУ", subject: "Front-end", title: "Travel Guide App", price: 0, phone: "77471110099", desc: "Қазақстанның көрікті жерлері туралы веб-анықтамалық.", img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470" },
+        { id: 8, author: "Руслан Төлеу", uni: "KBTU", subject: "Data Base", title: "Library System", price: 7500, phone: "77014445566", desc: "SQL базасымен жұмыс істейтін кітапхана жүйесі.", img: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" },
+        { id: 9, author: "Айша Болат", uni: "КазНАИ", subject: "3D", title: "Modern Bedroom 3D", price: 10000, phone: "77750001122", desc: "Blender-де жасалған интерьер дизайнының моделі.", img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0" },
+        { id: 10, author: "Бауыржан Иса", uni: "ПМУ", subject: "Python", title: "Weather Bot", price: 2000, phone: "77074443322", desc: "Telegram API қолданып жасалған ауа-райы боты.", img: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4" }
+    ];
+
+    let projects = JSON.parse(localStorage.getItem('projects')) || initialData;
+    let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(id === 'projects') renderProjects();
+        window.scrollTo(0,0);
+    }
+
+    function renderProjects(data = projects) {
+        const grid = document.getElementById('projectsGrid');
+        grid.innerHTML = data.map(p => `
+            <div class="card">
+                <img src="${p.img}" alt="${p.title}">
+                <div class="card-body">
+                    <span class="price-tag">${p.price == 0 ? 'Тегін' : p.price + ' тг'}</span>
+                    <h3 style="margin: 10px 0 5px;">${p.title}</h3>
+                    <p style="font-size: 13px; opacity: 0.7;">👤 ${p.author}</p>
+                    <div class="card-footer">
+                        <button onclick="openDetails(${p.id})" style="background:none; border:1px solid var(--accent-color); color:var(--accent-color); padding:7px 12px; border-radius:8px; cursor:pointer; font-weight:bold;">Көру</button>
+                        <a href="https://wa.me/${p.phone}" class="btn-wa" target="_blank">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filterProjects() {
+        const query = document.getElementById('search').value.toLowerCase();
+        const filtered = projects.filter(p => p.title.toLowerCase().includes(query) || p.author.toLowerCase().includes(query));
+        renderProjects(filtered);
+    }
+
+    function saveUser() {
+        const name = document.getElementById('u-name').value;
+        const uni = document.getElementById('u-uni').value;
+        const phone = document.getElementById('u-phone').value;
+
+        if(!name || !phone) return alert("Атыңызды және номеріңізді жазыңыз!");
+
+        currentUser = { name, uni, phone };
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        updateUserUI();
+        alert("Тіркелу сәтті аяқталды!");
+        showPage('home');
+    }
+
+    function updateUserUI() {
+        if(currentUser) {
+            document.getElementById('user-info').innerText = `👤 Сәлем, ${currentUser.name}!`;
+        }
+    }
+
+    function addNewProject() {
+        if(!currentUser) {
+            alert("Алдымен тіркелу қажет!");
+            showPage('register');
+            return;
+        }
+
+        const title = document.getElementById('p-title').value;
+        const subject = document.getElementById('p-subject').value;
+        const price = document.getElementById('p-price').value;
+        const desc = document.getElementById('p-desc').value;
+        const imgUrl = document.getElementById('p-img-url').value || "https://images.unsplash.com/photo-1498050108023-c5249f4df085";
+
+        if(!title || !subject) return alert("Жоба атауын және пәнін толтырыңыз!");
+
+        const newP = {
+            id: Date.now(),
+            author: currentUser.name,
+            uni: currentUser.uni,
+            phone: currentUser.phone,
+            title,
+            subject,
+            price,
+            desc,
+            img: imgUrl
+        };
+
+        projects.unshift(newP);
+        localStorage.setItem('projects', JSON.stringify(projects));
+        alert("Жоба сәтті жарияланды!");
+        showPage('projects');
+    }
+
+    function openDetails(id) {
+        const p = projects.find(x => x.id === id);
+        const modal = document.getElementById('modal');
+        document.getElementById('modal-body').innerHTML = `
+            <img src="${p.img}" style="width:100%; border-radius:15px; max-height:300px; object-fit:cover;">
+            <h2 style="color:var(--accent-color); margin-top:20px;">${p.title}</h2>
+            <p><b>Пән:</b> ${p.subject}</p>
+            <p><b>Автор:</b> ${p.author} (${p.uni})</p>
+            <p><b>Сипаттама:</b> ${p.desc}</p>
+            <p><b>Бағасы:</b> ${p.price == 0 ? 'Тегін' : p.price + ' теңге'}</p>
+            <div style="margin-top:20px;">
+                <a href="https://wa.me/${p.phone}" class="btn-wa" style="display:inline-block; width:100%; text-align:center; padding:12px 0;">Авторға WhatsApp-тан жазу</a>
+            </div>
+        `;
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+    function toggleTheme() { document.body.classList.toggle('light-mode'); }
+
+    window.onload = () => {
+        updateUserUI();
+        renderProjects();
+    };
+</script>
+
+</body>
+</html>
